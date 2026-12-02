@@ -1,3 +1,7 @@
+waypoint_pattern = "roygbv"
+waypoints = list(waypoint_pattern * 2)
+
+
 # Replaceable by the str.index() method
 def get_distance(arr: list, target: str) -> int:
     """
@@ -13,11 +17,13 @@ def get_distance(arr: list, target: str) -> int:
 
 
 def part_one_answer(puzzle_input: str) -> int:
-    waypoint_pattern = "roygbv"
-    waypoints = list(waypoint_pattern * 2)
     puzzle_input = list(puzzle_input)
     result = 0
     for i in puzzle_input:
         distance = get_distance(waypoints[result % 6:], i)
         result += distance
     return result
+
+
+def part_two_answer(puzzle_input: str) -> int:
+    pass
