@@ -10,6 +10,7 @@ def get_value_and_pop(hashmap: dict[int, int], value: int) -> int | None:
     return None
 
 
+# Replaceable by collections.Counter
 def count(arr: list[Any]) -> dict[Any, int]:
     counted = {}
     for item in arr:
@@ -20,6 +21,7 @@ def count(arr: list[Any]) -> dict[Any, int]:
     return counted
 
 
+# Replaceable by math.prod()
 def product(arr: list[int]) -> int:
     result = 1
     for num in arr:
