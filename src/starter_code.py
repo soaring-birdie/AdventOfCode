@@ -1,3 +1,3 @@
-def parse_file() -> str:
-    with open("../data.txt", "r") as file:
+def parse_file(path: str) -> str:
+    with open(path, "r") as file:
         return file.read()
