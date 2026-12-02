@@ -7,9 +7,7 @@ def get_distance(arr: list, target: str) -> int:
     :return: Returns -1 if the element isn't in the list
     """
     for index, point in enumerate(arr[1:], start=1):
-        print(point)
         if point == target:
-            print(f"found {target} after {index}")
             return index
     return -1
 
@@ -20,7 +18,6 @@ def part_one_answer(puzzle_input: str) -> int:
     puzzle_input = list(puzzle_input)
     result = 0
     for i in puzzle_input:
-        print(waypoints[result % 6:])
         distance = get_distance(waypoints[result % 6:], i)
         result += distance
     return result
