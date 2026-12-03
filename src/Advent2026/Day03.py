@@ -30,12 +30,35 @@ def is_corner_square(grid: list[list[str]]) -> bool:
     return True
 
 
-def is_rotated_square(grid: list[list[str]]) -> bool:
-    if is_corner_square(grid):
-        return True
-    # Find shortest distance to corner for each tree
-    # If each side has a tree with the same shortest distance, then there's a tree
-    pass
+def find_other_coordinates(p1: tuple[int, int], p2: tuple[int, int]) -> tuple[tuple[int, int], tuple[int, int]]:
+    """
+    Given two points of a square, find the remaining two.
+    :param p1: Point one
+    :param p2: Point two
+    :return: A pair of tuples which are the two coordinates
+    """
+    delta_x = abs(p1[0] - p2[0])
+    delta_y = abs(p1[1] - p2[1])
+    return (p1[0] + delta_y, p1[1] + delta_x), (p2[0] + delta_y, p2[1] + delta_x)
+
+
+def point_exists(p: tuple[int, int], xy_bound: int) -> bool:
+    return p[0] <= xy_bound and p[1] <= xy_bound
+
+
+def num_rotated_squares(grid: list[list[str]]) -> int:
+    num_squares = 0
+    top_row = grid[0][1:-1]
+    left_col = [row[0] for row in grid[1:-1]]
+    for x, top_tile in enumerate(top_row, start=1):
+        for y, left_tile in enumerate(left_col, start=1):
+            if top_tile == TREE and left_tile == TREE:
+                top_tile, left_tile = (x, 0), (0, y)
+                points = find_other_coordinates(top_tile, left_tile)
+                xy_bound = len(grid) - 1
+                if point_exists(points[0], xy_bound) and point_exists(points[1], xy_bound):
+                    num_squares += 1
+    return num_squares
 
 
 def part_one_answer(puzzle_input: str) -> int:
