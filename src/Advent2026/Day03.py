@@ -12,6 +12,11 @@ def get_square(
     if not side_len:
         side_len = len(grid)
     x, y = start_pos # x and y should be equal
+    for row in grid[y:side_len]:
+        print(f"row {row[x:side_len]}")
+    edge_pos = side_len - max(x, y)
+    for row in grid[y:edge_pos]:
+        print(f"edge {row[x:]}")
     return [row[x:side_len] for row in grid[y:side_len]]
 
 
@@ -31,12 +36,11 @@ def is_square(grid: list[list[str]]) -> bool:
 def part_one_answer(puzzle_input: str) -> int:
     puzzle_input = get_square(puzzle_input)
     num_squares = 0
-    for x in range(len(puzzle_input) - 1): # Subtract one because squares cannot be to the left of tiles on the edge of the grid
-        for y in range(len(puzzle_input) - 1):
+    for y in range(len(puzzle_input) - 1): # Subtract one because squares cannot be to the left of tiles on the edge of the grid
+        for x in range(len(puzzle_input) - 1):
             curr_square = get_square(puzzle_input, start_pos=(x, y))
             if is_square(curr_square):
                 num_squares += 1
                 print('square')
-            print(curr_square)
 
     return num_squares
