@@ -1,4 +1,10 @@
 TREE = "#"
+CORNERS = [
+    (0, 0),
+    (0, -1),
+    (-1, 0),
+    (-1, -1)
+]
 
 
 def get_square(
@@ -15,28 +21,20 @@ def get_square(
     return [row[x:x+side_len] for row in grid[y:y+side_len]]
 
 
-def is_potential_square(grid: list[list[str]]) -> bool:
-    """
-    Checks the borders of the grid to see if each side has a tree
-    :param grid: The grid being searched
-    :return: Whether the square could have a potential square on its border
-    """
-    pass
-
-
-def is_square(grid: list[list[str]]) -> bool:
+def is_corner_square(grid: list[list[str]]) -> bool:
     if len(grid) <= 1 or len(grid[0]) <= 1:
         return False
-    corner_pos = [
-        (0, 0),
-        (0, -1),
-        (-1, 0),
-        (-1, -1)
-    ]
-    for x, y in corner_pos:
+    for x, y in CORNERS:
         if grid[x][y] != TREE:
             return False
     return True
+
+
+def is_square(grid: list[list[str]]) -> bool:
+    assert not is_corner_square(grid), "Only use this function to check non-corner squares"
+    # Find shortest distance to corner for each tree
+    # If each side has a tree with the same shortest distance, then there's a tree
+    pass
 
 
 def part_one_answer(puzzle_input: str) -> int:
@@ -49,7 +47,7 @@ def part_one_answer(puzzle_input: str) -> int:
             side_len = min(col_len, row_len)
             for l in range(side_len, 1, -1):
                 curr_square = get_square(puzzle_input, l, start_pos=(x, y))
-                if is_square(curr_square):
+                if is_corner_square(curr_square):
                     num_squares += 1
     return num_squares
 
