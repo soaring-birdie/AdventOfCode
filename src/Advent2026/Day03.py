@@ -15,6 +15,15 @@ def get_square(
     return [row[x:x+side_len] for row in grid[y:y+side_len]]
 
 
+def is_potential_square(grid: list[list[str]]) -> bool:
+    """
+    Checks the borders of the grid to see if each side has a tree
+    :param grid: The grid being searched
+    :return: Whether the square could have a potential square on its border
+    """
+    pass
+
+
 def is_square(grid: list[list[str]]) -> bool:
     if len(grid) <= 1 or len(grid[0]) <= 1:
         return False
@@ -43,3 +52,7 @@ def part_one_answer(puzzle_input: str) -> int:
                 if is_square(curr_square):
                     num_squares += 1
     return num_squares
+
+
+def part_two_answer(puzzle_input: str) -> int:
+    pass
