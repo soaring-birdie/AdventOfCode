@@ -31,7 +31,8 @@ def is_corner_square(grid: list[list[str]]) -> bool:
 
 
 def is_rotated_square(grid: list[list[str]]) -> bool:
-    assert not is_corner_square(grid), "Only use this function to check non-corner squares"
+    if is_corner_square(grid):
+        return True
     # Find shortest distance to corner for each tree
     # If each side has a tree with the same shortest distance, then there's a tree
     pass
