@@ -3,17 +3,15 @@ TREE = "#"
 
 def get_square(
         grid: str | list[list[str]],
-        start_pos: tuple[int, int] = (0, 0),
-        side_len: int | None = None
+        side_len: int | None = None,
+        start_pos: tuple[int, int] = (0, 0)
 ) -> list[list[str]]:
     if isinstance(grid, str):
         return [list(row) for row in grid.split("\n")]
 
     x, y = start_pos
     if not side_len:
-        col_len = len(grid) - y
-        row_len = len(grid[0]) - x
-        side_len = min(col_len, row_len)
+        side_len = len(grid)
     return [row[x:x+side_len] for row in grid[y:y+side_len]]
 
 
@@ -37,7 +35,11 @@ def part_one_answer(puzzle_input: str) -> int:
     num_squares = 0
     for y in range(len(puzzle_input) - 1): # Subtract one because squares cannot be to the left of tiles on the edge of the grid
         for x in range(len(puzzle_input) - 1):
-            curr_square = get_square(puzzle_input, start_pos=(x, y))
-            if is_square(curr_square):
-                num_squares += 1
+            col_len = len(puzzle_input) - y
+            row_len = len(puzzle_input[0]) - x
+            side_len = min(col_len, row_len)
+            for l in range(side_len, 1, -1):
+                curr_square = get_square(puzzle_input, l, start_pos=(x, y))
+                if is_square(curr_square):
+                    num_squares += 1
     return num_squares
