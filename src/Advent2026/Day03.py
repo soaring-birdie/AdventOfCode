@@ -3,24 +3,23 @@ TREE = "#"
 
 def get_square(
         grid: str | list[list[str]],
-        side_len: int = None,
-        start_pos: tuple[int, int] = (0, 0)
+        start_pos: tuple[int, int] = (0, 0),
+        side_len: int | None = None
 ) -> list[list[str]]:
     if isinstance(grid, str):
-        grid = [list(row) for row in grid.split("\n")]
+        return [list(row) for row in grid.split("\n")]
 
+    x, y = start_pos
     if not side_len:
-        side_len = len(grid)
-    x, y = start_pos # x and y should be equal
-    for row in grid[y:side_len]:
-        print(f"row {row[x:side_len]}")
-    edge_pos = side_len - max(x, y)
-    for row in grid[y:edge_pos]:
-        print(f"edge {row[x:]}")
-    return [row[x:side_len] for row in grid[y:side_len]]
+        col_len = len(grid) - y
+        row_len = len(grid[0]) - x
+        side_len = min(col_len, row_len)
+    return [row[x:x+side_len] for row in grid[y:y+side_len]]
 
 
 def is_square(grid: list[list[str]]) -> bool:
+    if len(grid) <= 1 or len(grid[0]) <= 1:
+        return False
     corner_pos = [
         (0, 0),
         (0, -1),
@@ -41,6 +40,4 @@ def part_one_answer(puzzle_input: str) -> int:
             curr_square = get_square(puzzle_input, start_pos=(x, y))
             if is_square(curr_square):
                 num_squares += 1
-                print('square')
-
     return num_squares
