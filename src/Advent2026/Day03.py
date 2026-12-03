@@ -30,7 +30,7 @@ def is_corner_square(grid: list[list[str]]) -> bool:
     return True
 
 
-def is_square(grid: list[list[str]]) -> bool:
+def is_rotated_square(grid: list[list[str]]) -> bool:
     assert not is_corner_square(grid), "Only use this function to check non-corner squares"
     # Find shortest distance to corner for each tree
     # If each side has a tree with the same shortest distance, then there's a tree
@@ -46,7 +46,7 @@ def part_one_answer(puzzle_input: str) -> int:
             row_len = len(puzzle_input[0]) - x
             side_len = min(col_len, row_len)
             for l in range(side_len, 1, -1):
-                curr_square = get_square(puzzle_input, l, start_pos=(x, y))
+                curr_square = get_square(puzzle_input, side_len=l, start_pos=(x, y))
                 if is_corner_square(curr_square):
                     num_squares += 1
     return num_squares
