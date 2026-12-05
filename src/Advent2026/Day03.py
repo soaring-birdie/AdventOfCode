@@ -12,6 +12,13 @@ def get_square_area(
         side_len: int | None = None,
         start_pos: tuple[int, int] = (0, 0)
 ) -> list[list[str]]:
+    """
+    Takes a square and returns a sub-square based on the side_len and start_pos parameters
+    :param grid: The representation of a square
+    :param side_len: The target side length for the outputted square
+    :param start_pos: where
+    :return: The outputted square
+    """
     if isinstance(grid, str):
         return [list(row) for row in grid.split("\n")]
 
@@ -21,24 +28,25 @@ def get_square_area(
     return [row[x:x+side_len] for row in grid[y:y+side_len]]
 
 
-def on_right(p: tuple[int, int], xy_bound: int) -> bool:
-    return p[0] == xy_bound
-
-
-def on_bottom(p: tuple[int, int], xy_bound: int) -> bool:
-    return p[1] == xy_bound
-
-
 def on_bottom_and_right(p1: tuple[int, int], p2: tuple[int, int], xy_bound: int) -> bool:
-    return (on_right(p1, xy_bound) and on_bottom(p2, xy_bound)) or (on_right(p2, xy_bound) and on_bottom(p1, xy_bound))
+    """
+    Checks if two points are on the right and bottom sides of a cube (exclusive OR)
+    :param p1: Point one
+    :param p2: Point two
+    :param xy_bound: The highest index available (zero-indexed), or the length of a side minus one
+    :return:
+    """
+    # Point is on the right side: p[0] == xy_bound
+    # Point is on the bottom side: p[1] == xy_bound
+    return (p1[0] == xy_bound and p2[1] == xy_bound) or (p2[0] == xy_bound and p1[1] == xy_bound)
 
 
 def find_other_coordinates(p1: tuple[int, int], p2: tuple[int, int]) -> tuple[tuple[int, int], tuple[int, int]]:
     """
-    Given two points of a square, find the remaining two.
+    Given two points of a square, finds the remaining two points in the first quadrant
     :param p1: Point one
     :param p2: Point two
-    :return: A pair of tuples which are the two coordinates
+    :return: A pair of tuples which represent the two coordinates
     """
     delta_x = abs(p1[0] - p2[0])
     delta_y = abs(p1[1] - p2[1])
@@ -46,6 +54,11 @@ def find_other_coordinates(p1: tuple[int, int], p2: tuple[int, int]) -> tuple[tu
 
 
 def is_corner_square(grid: list[list[str]]) -> bool:
+    """
+    Checks if a square has trees in the corners
+    :param grid: The representation of a square
+    :return: Whether the grid is a corner square
+    """
     if len(grid) <= 1 or len(grid[0]) <= 1:
         return False
     for x, y in CORNERS:
@@ -68,17 +81,15 @@ def num_rotated_squares(grid: list[list[str]]) -> int:
                     bottom_tile, right_tile = grid[p1[1]][p1[0]], grid[p2[1]][p2[0]]
                     if bottom_tile == TREE and right_tile == TREE:
                         num_squares += 1
-                        # print data and grid about rotated square found
-                        # for row in grid:
-                        #     print(row)
-                        # print(f"at {top_tile_pos}, {left_tile_pos}, {p1}, {p2}")
     return num_squares
 
 
 def get_all_square_areas(puzzle_input: str) -> list[list[list[str]]]:
+    """Helper function which converts puzzle_input into a 2D array"""
     puzzle_input = get_square_area(puzzle_input)
     areas = []
-    for y in range(len(puzzle_input) - 1): # Subtract one because squares cannot be to the left of tiles on the edge of the grid
+    # Subtract one because a single tree is not considered a square
+    for y in range(len(puzzle_input) - 1):
         for x in range(len(puzzle_input) - 1):
             col_len = len(puzzle_input) - y
             row_len = len(puzzle_input[0]) - x
@@ -98,7 +109,8 @@ def part_one_answer(puzzle_input: str) -> int:
 
 def part_two_answer(puzzle_input: str) -> int:
     num_squares = 0
-    for square in get_all_square_areas(puzzle_input):
+    all_squares = get_all_square_areas(puzzle_input)
+    for square in all_squares:
         num_squares += num_rotated_squares(square)
         if is_corner_square(square):
             num_squares += 1
