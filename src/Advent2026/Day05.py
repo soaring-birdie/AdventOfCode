@@ -45,6 +45,9 @@ def convert(display: str, target: str, change_to: str) -> str:
 # Can be replaced by using np.base_repr()
 def change_base(num: int, new_base: int) -> int:
     """ Converts num from base-10 to new_base """
+    if num == 0:
+        return 0
+
     result = ""
     while num > 0:
         result += str(num % new_base)
@@ -53,10 +56,7 @@ def change_base(num: int, new_base: int) -> int:
 
 
 def octify(display: str) -> str:
-    if display == DEFAULT_STATE:
-        return DEFAULT_STATE
-    else:
-        return str(change_base(num=int(display), new_base=OCTAL_BASE))
+    return str(change_base(num=int(display), new_base=OCTAL_BASE))
 
 
 def backspace(display: str) -> str:
