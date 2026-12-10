@@ -20,6 +20,12 @@ def combined_match(s1: str, s2: str) -> str:
     return s2 if s1 == WILDCARD else s1
 
 
+def combined_string_match(s1: str, s2: str) -> str:
+    if not is_matching_strings(s1, s2):
+        return ""
+    return "".join([combined_match(c1, c2) for c1, c2 in zip(s1, s2)])
+
+
 def find_least_instructions(s: str) -> int:
     for size in range(1, len(s)):
         full_string_match = True
@@ -33,7 +39,7 @@ def find_least_instructions(s: str) -> int:
             if not is_matching_strings(win1, win2):
                 full_string_match = False
                 break
-            # TODO: Set next_win1 to the combined match of win1 and win2
+            next_win1 = combined_string_match(win1, win2)
         if full_string_match:
             return size
     return len(s)
@@ -41,5 +47,12 @@ def find_least_instructions(s: str) -> int:
 
 def part_one_answer(puzzle_input: str) -> int:
     puzzle_input = puzzle_input.split("\n")
+    result = 0
     for barcode in puzzle_input:
-        print(find_least_instructions(barcode))
+        result += find_least_instructions(barcode)
+    return result
+
+
+def part_two_answer(puzzle_input: str) -> int:
+    puzzle_input = "".join(puzzle_input.split("\n"))
+    return part_one_answer(puzzle_input)
