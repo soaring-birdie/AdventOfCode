@@ -66,6 +66,16 @@ def backspace(display: str) -> str:
         return display[:-1]
 
 
+# Can be replaced by itertools.combinations
+# Probably not a necessary function
+def get_combinations(arr: list) -> list[list]:
+    combinations = []
+    for window_len in range(1, len(arr) + 1):
+        for i in range(len(arr)):
+            combinations.append(arr[i:i+window_len])
+    return combinations
+
+
 def part_one_answer(puzzle_input: str) -> int:
     puzzle_input = puzzle_input.split(" ")
     results = set()
@@ -78,3 +88,7 @@ def part_one_answer(puzzle_input: str) -> int:
                 third_instruction = execute_instruction(second_instruction, instruction=k)
                 results.add(int(third_instruction))
     return sum(results)
+
+
+def part_two_answer(puzzle_input: str) -> int:
+    pass
