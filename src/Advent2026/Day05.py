@@ -25,9 +25,10 @@ class Solution:
         return sum(results)
 
     def part_two_answer(self) -> int:
-        if self._part_two_results:
-            self._reset_part_two_results()
         self._part_two_recurse(display=self._DEFAULT_STATE)
+        result = sum(self._part_two_results)
+        self._reset_part_two_results()
+        return result
 
     def _part_two_recurse(self, display: str) -> None:
         for i in self._instructions:
