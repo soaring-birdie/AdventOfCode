@@ -92,11 +92,3 @@ class Solution:
             result += str(num % new_base)
             num //= new_base
         return int("".join(result[::-1]))
-
-    @staticmethod
-    def _get_combinations(arr: list) -> list[list]:
-        combinations = []
-        for window_len in range(1, len(arr) + 1):
-            for i in range(len(arr)):
-                combinations.append(arr[i:i + window_len])
-        return combinations
