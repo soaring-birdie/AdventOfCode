@@ -10,7 +10,7 @@ class Solution:
         self._BACKSPACE = "bksp"
 
         self._instructions = puzzle_input.split(" ")
-        self._part_two_results = set()
+        self._part_two_results: set[int] = set()
 
     def part_one_answer(self) -> int:
         results = set()
@@ -27,10 +27,16 @@ class Solution:
     def part_two_answer(self) -> int:
         if self._part_two_results:
             self._reset_part_two_results()
-        self._part_two_recurse()
+        self._part_two_recurse(display=self._DEFAULT_STATE)
 
-    def _part_two_recurse(self) -> int:
-        pass
+    def _part_two_recurse(self, display: str) -> None:
+        for i in self._instructions:
+            new_display = self._execute_instruction(display, instruction=i)
+            if int(new_display) >= 10000:
+                continue
+            if display != new_display:
+                self._part_two_recurse(new_display)
+            self._part_two_results.add(int(new_display))
 
     def _reset_part_two_results(self) -> None:
         self._part_two_results = set()
