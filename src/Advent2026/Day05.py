@@ -1,10 +1,8 @@
-from dataclasses import dataclass
-
-
 class Solution:
 
     def __init__(self, puzzle_input: str):
         self._DEFAULT_STATE = "0"
+        self._CUTOFF_VALUE = 10000
         self._MULTIPLY = "*"
         self._DIVIDE = "/"
         self._CONVERT = "->"
@@ -13,7 +11,6 @@ class Solution:
         self._BACKSPACE = "bksp"
 
         self._instructions = puzzle_input.split(" ")
-        self._part_two_results: set[int] = set()
 
     def part_one_answer(self) -> int:
         results = set()
@@ -28,46 +25,18 @@ class Solution:
         return sum(results)
 
     def part_two_answer(self) -> int:
-        self._part_two_iter()
-        result = sum(self._part_two_results)
-        self._reset_part_two_results()
-        return result
-
-    def _part_two_iter(self) -> None:
-        @dataclass
-        class DisplayInfo:
-            display: str = self._DEFAULT_STATE
-            last_multiplied: bool = False
-        display = DisplayInfo()
         results: set[int] = set()
-        stack: list[DisplayInfo] = [display]
-        while stack:
-            prev_display = stack.pop()
-            for i in self._instructions:
-                new_display = self._execute_instruction(prev_display.display, instruction=i)
-                if int(new_display) >= 10000:
-                    continue
-                if display == new_display:
-                    results.add(int(new_display))
-                else:
-                    has_multiplied = self._has_multiplied() # TODO: Work on this method or find another way
-                    stack.append(DisplayInfo(new_display, has_multiplied))
-
-
-    def _part_two_recurse(self, display: str) -> None:
-        for i in self._instructions:
-            new_display = self._execute_instruction(display, instruction=i)
-            if int(new_display) >= 10000:
-                continue
-            if display == new_display:
-                self._part_two_results.add(int(new_display))
-            self._part_two_recurse(new_display)
-
-    def _reset_part_two_results(self) -> None:
-        self._part_two_results = set()
-
-    def _has_multiplied(self, prev: str, curr: str) -> bool:
-        pass
+        pending_results: set[int] = {int(self._DEFAULT_STATE)}
+        while pending_results:
+            new_results: set[int] = set()
+            for display in pending_results:
+                for i in self._instructions:
+                    new_result = self._execute_instruction(str(display), instruction=i)
+                    if int(new_result) < self._CUTOFF_VALUE:
+                        new_results.add(int(new_result))
+            results |= pending_results
+            pending_results = new_results - results
+        return sum(results)
 
     def _execute_instruction(self, display: str, instruction: str) -> str:
         instruction = instruction[1:-1]
