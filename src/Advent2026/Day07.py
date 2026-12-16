@@ -48,16 +48,15 @@ def _add_rel_coord(targets: tuple[str, str], rel_coord: tuple[int, int]) -> bool
     Helper function to add a relative coordinate
     :param targets: A tuple of strings in format [Place, relative to]
     :param rel_coord: A tuple of strings in the format [x offset, y offset]
-    :return: None
+    :return: Whether the insertion was successful
     """
-    if targets[1] in _COORDINATES:
+    is_insertable = targets[1] in _COORDINATES
+    if is_insertable:
         _COORDINATES[targets[0]] = _find_rel_coord(
             coord = (_COORDINATES[targets[1]]),
             rel_coord = rel_coord
         )
-        return True
-    else:
-        return False
+    return is_insertable
 
 def _find_rel_coord(coord: tuple[str, str], rel_coord: tuple[int, int]) -> tuple[int, int]:
     x, y = int(coord[0]), int(coord[1])
@@ -70,15 +69,14 @@ def _add_between_coord(target: str, between_locations: tuple[str, str]) -> bool:
     Helper function to add a coordinate which is between two coordinates
     :param target: The string name of the location
     :param between_locations: A tuple of strings in the format [location1, location2]
-    :return: None
+    :return: Whether the insertion was successful
     """
     l1, l2 = between_locations
-    if l1 in _COORDINATES and l2 in _COORDINATES:
+    is_insertable = l1 in _COORDINATES and l2 in _COORDINATES
+    if is_insertable:
         c1, c2 = _COORDINATES[l1], _COORDINATES[l2]
         _COORDINATES[target] = _find_between_coord(c1, c2)
-        return True
-    else:
-        return False
+    return is_insertable
 
 def _find_between_coord(c1: tuple[int, int], c2: tuple[int, int]) -> tuple[int, int]:
     x, y = _average(c1[0], c2[0]), _average(c1[1], c2[1])
